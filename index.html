@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kulturomaniak 2026 - Home</title>
+    <style>
+        * { box-sizing: border-box; }
+        
+        body, html {
+            margin: 0;
+            padding: 0;
+            height: 100%;
+            width: 100%;
+            overflow: hidden; 
+        }
+
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.7), rgba(15, 15, 25, 0.9)), 
+                              url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070');
+            background-size: cover;
+            background-position: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .full-screen-container {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            width: 90%;
+            max-width: 1200px;
+            height: 90vh;
+            padding: 40px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 40px 100px rgba(0,0,0,0.8);
+            display: flex;
+            flex-direction: column;
+            animation: fadeIn 1.2s ease-out;
+        }
+
+        /* --- PAYWALL MODAL --- */
+        #paywall-overlay {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.85);
+            backdrop-filter: blur(15px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .paywall-content {
+            background: #1a1a2e;
+            padding: 40px;
+            border-radius: 30px;
+            text-align: center;
+            border: 2px solid #00d2ff;
+            box-shadow: 0 0 40px rgba(0, 210, 255, 0.5);
+            max-width: 450px;
+            animation: popUp 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popUp { from { transform: scale(0.7); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+        .pay-btn { background: #00d2ff; color: black; border: none; padding: 12px 30px; border-radius: 10px; font-weight: bold; cursor: pointer; margin: 10px; transition: 0.3s; }
+        .free-btn { background: transparent; color: white; border: 1px solid white; padding: 12px 30px; border-radius: 10px; cursor: pointer; margin: 10px; }
+        .pay-btn:hover { background: white; transform: scale(1.05); }
+
+        /* --- CONTENT STYLES --- */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+        header { text-align: center; margin-bottom: 10px; }
+        h1 { font-size: 3.5em; margin: 0; background: linear-gradient(to right, #00d2ff, #a29bfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; text-shadow: 0 10px 30px rgba(0, 210, 255, 0.3); letter-spacing: 4px; font-weight: 900; }
+        
+        .subtitle { font-size: 1.1em; opacity: 0.8; margin: 10px auto; border-right: 2px solid #00d2ff; white-space: nowrap; overflow: hidden; width: fit-content; animation: typing 3.5s steps(40, end), blink .75s step-end infinite; }
+        @keyframes typing { from { width: 0 } to { width: 100% } }
+        @keyframes blink { from, to { border-color: transparent } 50% { border-color: #00d2ff } }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; margin: 20px 0; }
+        .stat-card { background: rgba(255, 255, 255, 0.05); padding: 15px; border-radius: 20px; text-align: center; border: 1px solid rgba(255, 255, 255, 0.1); }
+        .stat-card span { display: block; font-size: 1.6em; font-weight: bold; color: #00d2ff; }
+        .stat-card label { font-size: 0.7em; text-transform: uppercase; opacity: 0.6; }
+
+        .menu { display: flex; justify-content: center; gap: 15px; margin-bottom: 25px; }
+        .menu a { color: white; text-decoration: none; font-weight: bold; text-transform: uppercase; padding: 10px 25px; background: rgba(255, 255, 255, 0.05); border-radius: 12px; border: 1px solid rgba(255, 255, 255, 0.1); transition: 0.4s; }
+        .menu a:hover { background: #00d2ff; color: #000; transform: scale(1.05); box-shadow: 0 10px 20px rgba(0, 210, 255, 0.3); }
+
+        .table-container { flex-grow: 1; overflow-y: auto; padding-right: 10px; margin-bottom: 20px; }
+        table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+        th { color: #00d2ff; padding: 12px; text-transform: uppercase; font-size: 0.75em; text-align: left; position: sticky; top: 0; background: rgba(15, 15, 25, 0.9); z-index: 10; }
+        td { padding: 12px; background: rgba(255, 255, 255, 0.03); font-size: 0.9em; transition: 0.3s; }
+        tr td:first-child { border-radius: 10px 0 0 10px; font-weight: bold; }
+        tr td:last-child { border-radius: 0 10px 10px 0; }
+        tr:hover td { background: rgba(255, 255, 255, 0.1); color: #00d2ff; }
+
+        .highlight { background: rgba(0, 210, 255, 0.2); padding: 3px 8px; border-radius: 6px; color: #00d2ff; font-weight: bold; }
+        
+        /* Scrollbar */
+        .table-container::-webkit-scrollbar { width: 6px; }
+        .table-container::-webkit-scrollbar-thumb { background: #00d2ff; border-radius: 10px; }
+
+        footer { text-align: center; font-size: 0.85em; opacity: 0.6; padding-top: 20px; border-top: 1px solid rgba(255, 255, 255, 0.1); line-height: 1.6; }
+        .authors { color: #00d2ff; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div id="paywall-overlay">
+    <div class="paywall-content">
+        <h2>💎 Subskrypcja Premium</h2>
+        <p>Osiągnąłeś dzienny limit darmowych wyświetleń. Aby zobaczyć pełne recenzje, wybierz plan:</p>
+        <button class="pay-btn" onclick="closePaywall()">ZAPŁAĆ 19.99 PLN</button>
+        <button class="free-btn" onclick="closePaywall()">Kontynuuj z reklamami</button>
+    </div>
+</div>
+
+<div class="full-screen-container">
+    <header>
+        <h1>KULTUROMANIAK</h1>
+        <div class="subtitle">Twoje centrum popkultury w 2026 roku.</div>
+    </header>
+
+    <div class="stats-grid">
+        <div class="stat-card"><span>248</span><label>Recenzji</label></div>
+        <div class="stat-card"><span>12</span><label>Nowości dzisiaj</label></div>
+        <div class="stat-card"><span>2026</span><label>Rok</label></div>
+        <div class="stat-card"><span>9.8</span><label>Avg Rating</label></div>
+    </div>
+
+    <nav class="menu">
+        <a href="filmy.html">Filmy</a>
+        <a href="seriale.html">Seriale</a>
+        <a href="ksiazki.html">Książki</a>
+        <a href="muzyka.html">Muzyka</a>
+    </nav>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Tytuł Projektu</th>
+                    <th>Kategoria</th>
+                    <th>Premiera 2026</th>
+                    <th>Hype</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>Spider-Man: Beyond the Spider-Verse</td><td>Film Kinowy</td><td>Marzec</td><td><span class="highlight">100%</span></td></tr>
+                <tr><td>Stranger Things: Sezon 5</td><td>Serial TV</td><td>Lato</td><td><span class="highlight">98%</span></td></tr>
+                <tr><td>GTA VI (Grand Theft Auto 6)</td><td>Gra/Kultura</td><td>Jesień</td><td><span class="highlight">100%</span></td></tr>
+                <tr><td>The Legend of Zelda (Live Action)</td><td>Film Kinowy</td><td>Grudzień</td><td><span class="highlight">95%</span></td></tr>
+                <tr><td>Hurry Up Tomorrow (The Weeknd)</td><td>Album</td><td>Luty</td><td><span class="highlight">92%</span></td></tr>
+                <tr><td>Wichry Zimy (G.R.R. Martin)</td><td>Książka</td><td>Zapowiedź</td><td><span class="highlight">90%</span></td></tr>
+                <tr><td>Harry Potter: Serial HBO</td><td>Serial TV</td><td>Jesień</td><td><span class="highlight">88%</span></td></tr>
+                <tr><td>Dune: Messiah</td><td>Film Kinowy</td><td>Listopad</td><td><span class="highlight">94%</span></td></tr>
+                <tr><td>Cyberpunk 2077: Orion Project</td><td>Gra/Kultura</td><td>Lipiec</td><td><span class="highlight">85%</span></td></tr>
+                <tr><td>Billie Eilish: World Tour Movie</td><td>Muzyka/Film</td><td>Maj</td><td><span class="highlight">89%</span></td></tr>
+            </tbody>
+        </table>
+    </div>
+
+    <footer>
+        Projekt wykonany na lekcję informatyki &bull; 2026<br>
+        Autorzy: <span class="authors">Wojciech Maślanka & Dawid Iwański</span><br>
+        &copy; Wszelkie prawa zastrzeżone.
+    </footer>
+</div>
+
+<script>
+    setTimeout(function() {
+        document.getElementById('paywall-overlay').style.display = 'flex';
+    }, 4000);
+
+    function closePaywall() {
+        document.getElementById('paywall-overlay').style.display = 'none';
+    }
+</script>
+
+</body>
+</html>

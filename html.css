@@ -1,0 +1,106 @@
+<style>
+    body {
+        /* Ciemny, klimatyczny obrazek w tle */
+        background-image: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)), url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?q=80&w=2070');
+        background-size: cover;
+        background-attachment: fixed;
+        font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+        color: #e0e0e0;
+        text-align: center;
+        margin: 0;
+    }
+
+    .glass-box {
+        background: rgba(20, 20, 30, 0.85); /* Bardzo ciemny granat z przezroczystością */
+        backdrop-filter: blur(12px); /* Efekt rozmycia tła pod pudełkiem */
+        margin: 50px auto;
+        padding: 40px;
+        width: 75%;
+        border-radius: 20px;
+        box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    h1 {
+        color: #ffffff;
+        text-shadow: 0 0 15px rgba(0, 168, 255, 0.5);
+        font-size: 2.5em;
+    }
+
+    /* Nawigacja z fajnym efektem po najechaniu */
+    .menu {
+        margin-bottom: 30px;
+    }
+
+    .menu a {
+        color: #00d2ff; /* Jasny błękit */
+        margin: 0 20px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.3s;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .menu a:hover {
+        color: #ffffff;
+        text-shadow: 0 0 10px #00d2ff;
+    }
+
+    /* Stylowa tabela */
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        margin-top: 30px;
+        border-radius: 10px;
+        overflow: hidden;
+    }
+
+    th {
+        background: linear-gradient(45deg, #00d2ff, #3a7bd5); /* Gradient błękitny */
+        color: white;
+        padding: 15px;
+        text-transform: uppercase;
+        font-size: 0.9em;
+    }
+
+    td {
+        background: rgba(255, 255, 255, 0.05);
+        padding: 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    tr:hover td {
+        background: rgba(255, 255, 255, 0.1); /* Podświetlenie wiersza */
+    }
+
+    /* Lista uporządkowana */
+    ol {
+        display: inline-block;
+        text-align: left;
+        line-height: 2;
+        font-size: 1.1em;
+        color: #bdc3c7;
+    }
+
+    li b { color: #00d2ff; }
+
+    /* Hiperłącze na dole */
+    .external-link {
+        display: inline-block;
+        margin-top: 30px;
+        padding: 10px 25px;
+        background: transparent;
+        border: 2px solid #00d2ff;
+        border-radius: 50px;
+        color: #00d2ff;
+        transition: 0.4s;
+    }
+
+    .external-link:hover {
+        background: #00d2ff;
+        color: #000;
+        box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+    }
+</style>

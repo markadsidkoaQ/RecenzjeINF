@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <title>Kulturomaniak 2026 - Książki</title>
+    <style>
+        * { box-sizing: border-box; }
+        body, html { margin: 0; padding: 0; height: 100%; width: 100%; overflow: hidden; }
+
+        body {
+            background-image: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.9)), 
+                              url('pile-of-old-books-700-197546395.jpg');
+            background-size: cover; background-position: center; font-family: 'Segoe UI', sans-serif; color: white; display: flex; justify-content: center; align-items: center;
+        }
+
+        .full-screen-container {
+            background: rgba(25, 15, 10, 0.85); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); width: 90%; max-width: 1200px; height: 90vh; padding: 30px; border-radius: 30px; border: 1px solid rgba(255, 255, 255, 0.1); box-shadow: 0 25px 50px rgba(0,0,0,0.7); display: flex; flex-direction: column;
+        }
+
+        h1 { color: #e17055; text-shadow: 0 0 20px rgba(225, 112, 85, 0.5); margin: 0 0 15px 0; text-align: center; }
+        h2 { color: #e17055; border-bottom: 2px solid rgba(225, 112, 85, 0.3); padding-bottom: 10px; font-size: 1.4em; }
+
+        .menu { display: flex; justify-content: center; gap: 20px; margin-bottom: 20px; padding-bottom: 10px; border-bottom: 1px solid rgba(255,255,255,0.1); }
+        .menu a { color: #00d2ff; text-decoration: none; font-weight: bold; text-transform: uppercase; padding: 5px 10px; transition: 0.3s; }
+        .menu a:hover { color: white; text-shadow: 0 0 10px #00d2ff; }
+        .active-link { color: white !important; border-bottom: 2px solid #e17055; }
+
+        .main-content { display: grid; grid-template-columns: 1.5fr 1fr; gap: 30px; overflow-y: auto; padding-right: 15px; }
+
+        ol.review-list { padding-left: 40px; list-style-position: outside; }
+        .review-item { background: rgba(30, 20, 15, 0.9); margin-bottom: 20px; padding: 20px; border-radius: 10px; border: 1px solid #e17055; }
+        .review-item::marker { color: #e17055; font-size: 2em; font-weight: 900; }
+
+        .review-flex { display: flex; gap: 20px; align-items: start; }
+        .review-poster { width: 100px; height: 150px; border-radius: 5px; object-fit: cover; border: 1px solid rgba(255,255,255,0.2); flex-shrink: 0; }
+        .review-text-content { flex-grow: 1; }
+
+        .review-item h3 { margin: 0 0 10px 0; color: #00d2ff; font-size: 1.3em; }
+        .review-item p { margin: 0; line-height: 1.6; font-size: 1em; color: #ddd; }
+
+        .book-link {
+            display: inline-block; margin-top: 10px; color: #e17055; text-decoration: none; font-weight: bold; border: 1px solid #e17055; padding: 5px 12px; border-radius: 5px; font-size: 0.85em; transition: 0.3s;
+        }
+        .book-link:hover { background: #e17055; color: white; }
+
+        table { width: 100%; border-collapse: collapse; background: rgba(0,0,0,0.4); border-radius: 10px; overflow: hidden; margin-top: 10px; }
+        th { background: #d63031; color: white; padding: 12px; font-size: 0.9em; text-transform: uppercase; }
+        td { padding: 12px; border-bottom: 1px solid rgba(255,255,255,0.1); text-align: center; font-size: 1em; }
+        .rating { color: #e17055; font-weight: bold; font-size: 1.1em; }
+
+        .poll-container {
+            background: rgba(225, 112, 85, 0.1); padding: 20px; border-radius: 15px; border: 1px dashed #e17055; margin-top: 25px;
+        }
+        .poll-option {
+            display: block; margin: 10px 0; padding: 10px; background: rgba(255,255,255,0.05); border-radius: 8px; cursor: pointer; transition: 0.3s;
+        }
+        .poll-option:hover { background: rgba(225, 112, 85, 0.2); }
+        .poll-option input { margin-right: 10px; accent-color: #e17055; }
+        .highlight { color: #e17055; font-weight: bold; }
+        
+        .vote-btn {
+            width: 100%; padding: 10px; background: #d63031; color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; text-transform: uppercase; margin-top: 10px; transition: 0.3s;
+        }
+        .vote-btn:hover { background: #e17055; box-shadow: 0 0 15px #e17055; }
+        
+        .main-content::-webkit-scrollbar { width: 8px; }
+        .main-content::-webkit-scrollbar-thumb { background: #e17055; border-radius: 10px; }
+        .main-content::-webkit-scrollbar-track { background: rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+
+<div class="full-screen-container">
+    <h1>📚 RECENZJE KSIĄŻEK</h1>
+
+    <nav class="menu">
+        <a href="index.html">Strona Główna</a>
+        <a href="filmy.html">Filmy</a>
+        <a href="seriale.html">Seriale</a>
+        <a href="ksiazki.html" class="active-link">Książki</a>
+        <a href="muzyka.html">Muzyka</a>
+    </nav>
+
+    <div class="main-content">
+        <section>
+            <h2>Polecane Lektury 2026</h2>
+            <ol class="review-list">
+                <li class="review-item">
+                    <div class="review-flex">
+                        <img src="https://images-na.ssl-images-amazon.com/images/S/compressed.photo.goodreads.com/books/1555447414i/44767458.jpg" alt="Diuna" class="review-poster">
+                        <div class="review-text-content">
+                            <h3>Diuna - Frank Herbert</h3>
+                            <p>Absolutne arcydzieło. Złożony świat polityki, religii i ekologii na pustynnej planecie Arrakis. Obowiązkowa pozycja dla każdego fana science-fiction przed premierami kolejnych filmów.</p>
+                            <a href="https://lubimyczytac.pl/ksiazka/4895648/diuna" target="_blank" class="book-link">Czytaj więcej &rarr;</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="review-item">
+                    <div class="review-flex">
+                        <img src="hail.webp" alt="Hail Mary" class="review-poster">
+                        <div class="review-text-content">
+                            <h3>Projekt Hail Mary - Andy Weir</h3>
+                            <p>Andy Weir w najwyższej formie. Historia Rylanda Grace'a, który budzi się na statku kosmicznym i musi ocalić ludzkość, to połączenie nauki, humoru i wielkich emocji.</p>
+                            <a href="https://lubimyczytac.pl/ksiazka/4960384/projekt-hail-mary" target="_blank" class="book-link">Kup teraz &rarr;</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="review-item">
+                    <div class="review-flex">
+                        <img src="8299906367582.webp" alt="Wiedźmin" class="review-poster">
+                        <div class="review-text-content">
+                            <h3>Ostatnie życzenie - A. Sapkowski</h3>
+                            <p>Początek sagi o Geralcie z Rivii. Zbiór opowiadań, który wprowadza nas w brutalny, słowiański świat fantasy, gdzie potwory bywają bardziej ludzkie od ludzi.</p>
+                            <a href="https://lubimyczytac.pl/ksiazka/4826131/ostatnie-zyczenie" target="_blank" class="book-link">Sprawdź serię &rarr;</a>
+                        </div>
+                    </div>
+                </li>
+                <li class="review-item">
+                    <div class="review-flex">
+                        <img src="565780-352x500.jpg" alt="Problem trzech ciał" class="review-poster">
+                        <div class="review-text-content">
+                            <h3>Problem Trzech Ciał - Cixin Liu</h3>
+                            <p>Chiński hit, który zrewolucjonizował nowoczesne Sci-Fi. Pierwszy kontakt z obcą cywilizacją ukazany z perspektywy astrofizyki i teorii gier.</p>
+                            <a href="https://lubimyczytac.pl/ksiazka/4799052/problem-trzech-cial" target="_blank" class="book-link">Zobacz opinie &rarr;</a>
+                        </div>
+                    </div>
+                </li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Szybkie Oceny</h2>
+            <table>
+                <tr><th>Tytuł</th><th>Ocena</th></tr>
+                <tr><td>Wiedźmin (Saga)</td><td class="rating">10/10</td></tr>
+                <tr><td>Hyperion</td><td class="rating">9.5/10</td></tr>
+                <tr><td>Mroczna Wieża</td><td class="rating">8/10</td></tr>
+                <tr><td>Ciemne Materie</td><td class="rating">7.5/10</td></tr>
+                <tr><td>Fundacja</td><td class="rating">9/10</td></tr>
+            </table>
+
+            <div class="poll-container">
+                <div id="poll-vote-view">
+                    <h2>Najlepszy autor SF/Fantasy:</h2>
+                    <label class="poll-option"><input type="radio" name="book" value="1"> Frank Herbert</label>
+                    <label class="poll-option"><input type="radio" name="book" value="2"> Andrzej Sapkowski</label>
+                    <label class="poll-option"><input type="radio" name="book" value="3"> Andy Weir</label>
+                    <label class="poll-option"><input type="radio" name="book" value="4"> Inny (Cixin Liu / King)</label>
+                    <button type="button" class="vote-btn" onclick="showResults()">Oddaj głos</button>
+                </div>
+
+                <div id="poll-results-view" style="display: none;">
+                    <h2>Wyniki Głosowania:</h2>
+                    
+                    <div style="margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Sapkowski</span> <span class="highlight">45%</span></div>
+                        <div style="background: rgba(255,255,255,0.1); border-radius: 10px; height: 8px; margin-top: 5px;">
+                            <div style="background: #e17055; width: 45%; height: 100%; border-radius: 10px; box-shadow: 0 0 10px #e17055;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Herbert</span> <span class="highlight">30%</span></div>
+                        <div style="background: rgba(255,255,255,0.1); border-radius: 10px; height: 8px; margin-top: 5px;">
+                            <div style="background: #e17055; width: 30%; height: 100%; border-radius: 10px;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Weir</span> <span class="highlight">15%</span></div>
+                        <div style="background: rgba(255,255,255,0.1); border-radius: 10px; height: 8px; margin-top: 5px;">
+                            <div style="background: #e17055; width: 15%; height: 100%; border-radius: 10px;"></div>
+                        </div>
+                    </div>
+
+                    <div style="margin-bottom: 12px;">
+                        <div style="display: flex; justify-content: space-between;"><span>Inni</span> <span class="highlight">10%</span></div>
+                        <div style="background: rgba(255,255,255,0.1); border-radius: 10px; height: 8px; margin-top: 5px;">
+                            <div style="background: #e17055; width: 10%; height: 100%; border-radius: 10px;"></div>
+                        </div>
+                    </div>
+
+                    <p style="font-size: 0.8em; opacity: 0.6; text-align: center; margin-top: 15px;">Dziękujemy za udział w ankiecie!</p>
+                </div>
+            </div>
+        </section>
+    </div>
+</div>
+
+<script>
+function showResults() {
+    const options = document.getElementsByName('book');
+    let selected = false;
+    for (const option of options) { if (option.checked) { selected = true; break; } }
+    if (selected) {
+        document.getElementById('poll-vote-view').style.display = 'none';
+        document.getElementById('poll-results-view').style.display = 'block';
+    } else {
+        alert('Proszę wybrać opcję przed oddaniem głosu!');
+    }
+}
+</script>
+
+</body>
+</html>
